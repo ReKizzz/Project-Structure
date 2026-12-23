@@ -1,0 +1,401 @@
+/* Smart City navigation, based on the persistent and collapsible RNT sidebar pattern. */
+.smart-city-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex: 0 0 240px;
+  flex-direction: column;
+  width: 240px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 16px 13px 12px;
+  overflow: hidden;
+  color: #ecfdf5;
+  background: linear-gradient(180deg, #00685f 0%, #004e47 52%, #003833 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 5px 0 18px rgba(0, 56, 51, 0.18);
+  transition:
+    width 180ms ease,
+    flex-basis 180ms ease,
+    padding 180ms ease;
+}
+
+.smart-city-sidebar.is-collapsed {
+  flex-basis: 78px;
+  width: 78px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+@media (min-width: 851px) {
+  .smart-city-sidebar {
+    padding-top: 14px;
+  }
+}
+
+.smart-city-sidebar-brand {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.smart-city-sidebar-brand > a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 11px;
+  background: rgba(0, 56, 51, 0.35);
+}
+
+.smart-city-sidebar-brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.smart-city-sidebar-brand-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.smart-city-sidebar-brand-copy strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+}
+
+.smart-city-sidebar-brand-copy small {
+  overflow: hidden;
+  color: #a7f3d0;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.smart-city-sidebar-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  color: #d1fae5;
+  background: transparent;
+  cursor: pointer;
+}
+
+.smart-city-sidebar-nav {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
+  padding: 0 1px 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  scrollbar-width: thin;
+}
+
+.smart-city-nav-link,
+.smart-city-nav-group-toggle {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  color: #e6f4f1;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.smart-city-nav-link > i,
+.smart-city-nav-group-toggle > i:first-child {
+  display: inline-flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  color: #b2dfdb;
+  font-size: 16px;
+}
+
+.smart-city-nav-link > span,
+.smart-city-nav-group-toggle > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-city-nav-link:focus-visible,
+.smart-city-nav-group-toggle:focus-visible,
+.smart-city-sidebar-brand > a:focus-visible,
+.smart-city-sidebar-close:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
+
+.smart-city-nav-link:hover,
+.smart-city-nav-group-toggle:hover,
+.smart-city-nav-group.has-active-child > .smart-city-nav-group-toggle {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.smart-city-nav-link:hover > i,
+.smart-city-nav-group-toggle:hover > i:first-child,
+.smart-city-nav-group.has-active-child
+  > .smart-city-nav-group-toggle
+  > i:first-child {
+  color: #ffffff;
+}
+
+.smart-city-nav-link.is-active {
+  color: #ffffff;
+  background: rgba(0, 104, 95, 0.85);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  font-weight: 700;
+}
+
+.smart-city-nav-link.is-active > i {
+  color: #6ee7b7;
+}
+
+.smart-city-nav-group-toggle {
+  min-height: 41px;
+  font-weight: 650;
+}
+
+.smart-city-nav-chevron {
+  flex: 0 0 auto;
+  color: #80cbc4;
+  font-size: 10px;
+  transition: transform 160ms ease;
+}
+
+.smart-city-nav-group.is-expanded
+  > .smart-city-nav-group-toggle
+  .smart-city-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.smart-city-nav-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 180ms ease,
+    opacity 150ms ease;
+}
+
+.smart-city-nav-group.is-expanded > .smart-city-nav-submenu {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.smart-city-nav-submenu-inner {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 5px 20px;
+  padding-left: 10px;
+  overflow: hidden;
+  border-left: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.smart-city-nav-link.is-nested {
+  min-height: 37px;
+  gap: 10px;
+  padding-left: 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.smart-city-nav-link.is-nested > i {
+  flex-basis: 18px;
+  font-size: 14px;
+}
+
+.smart-city-sidebar-bottom {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a7f3d0;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.smart-city-sidebar-bottom-mark {
+  display: inline-flex;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #00685f;
+  background: #d1fae5;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.smart-city-sidebar.is-collapsed .smart-city-sidebar-brand {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.smart-city-sidebar.is-collapsed .smart-city-sidebar-brand-copy,
+.smart-city-sidebar.is-collapsed .smart-city-sidebar-bottom > span:last-child,
+.smart-city-sidebar.is-collapsed .smart-city-nav-link > span,
+.smart-city-sidebar.is-collapsed .smart-city-nav-group-toggle > span,
+.smart-city-sidebar.is-collapsed .smart-city-nav-chevron,
+.smart-city-sidebar.is-collapsed .smart-city-nav-submenu {
+  display: none;
+}
+
+.smart-city-sidebar.is-collapsed .smart-city-nav-link,
+.smart-city-sidebar.is-collapsed .smart-city-nav-group-toggle {
+  justify-content: center;
+  gap: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.smart-city-sidebar.is-collapsed .smart-city-nav-link > i,
+.smart-city-sidebar.is-collapsed .smart-city-nav-group-toggle > i:first-child {
+  flex-basis: auto;
+  font-size: 17px;
+}
+
+.smart-city-sidebar.is-collapsed .smart-city-sidebar-bottom {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.smart-city-sidebar-scrim {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .smart-city-sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    z-index: 101;
+    width: min(286px, calc(100vw - 46px));
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+    padding: 16px 13px 12px;
+    box-shadow: 15px 0 40px rgba(20, 48, 47, 0.16);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+  }
+
+  .smart-city-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .smart-city-sidebar.is-collapsed {
+    width: min(286px, calc(100vw - 46px));
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-sidebar-brand {
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 0 5px 13px;
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-sidebar-brand-copy,
+  .smart-city-sidebar.is-collapsed .smart-city-sidebar-bottom > span:last-child,
+  .smart-city-sidebar.is-collapsed .smart-city-nav-link > span,
+  .smart-city-sidebar.is-collapsed .smart-city-nav-group-toggle > span {
+    display: flex;
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-nav-chevron {
+    display: inline-flex;
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-nav-link,
+  .smart-city-sidebar.is-collapsed .smart-city-nav-group-toggle {
+    justify-content: flex-start;
+    gap: 12px;
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-nav-link > i,
+  .smart-city-sidebar.is-collapsed
+    .smart-city-nav-group-toggle
+    > i:first-child {
+    flex-basis: 20px;
+  }
+
+  .smart-city-sidebar.is-collapsed .smart-city-sidebar-bottom {
+    justify-content: flex-start;
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .smart-city-sidebar-close {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .smart-city-sidebar-close:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .smart-city-sidebar-scrim {
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 100;
+    display: block;
+    width: 100%;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+    border: 0;
+    background: rgba(15, 30, 34, 0.38);
+  }
+}

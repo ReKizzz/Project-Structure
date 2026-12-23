@@ -1,0 +1,217 @@
+.activity-panel {
+    --activity-primary: #00685f;
+    --activity-primary-soft: #e6f4f1;
+    position: sticky;
+    top: 82px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 110px);
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #dce1ef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px #182d4910;
+}
+
+.activity-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.activity-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #12283f;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+}
+
+.activity-head h2 i {
+    color: var(--activity-primary);
+    font-size: 17px;
+}
+
+.activity-filter {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid #dbe2f4;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.activity-filter-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: #5d687e;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.activity-filter-item + .activity-filter-item {
+    border-left: 1px solid #dbe2f4;
+}
+
+.activity-filter-item:hover {
+    background: #f4f7fc;
+}
+
+.activity-filter-item:focus-visible {
+    outline: 2px solid var(--activity-primary);
+    outline-offset: -2px;
+}
+
+.activity-filter-item.is-active {
+    background: var(--activity-primary-soft);
+    color: var(--activity-primary);
+}
+
+.activity-date-button i {
+    font-size: 13px;
+}
+
+.activity-date-overlay.p-overlaypanel {
+    border: 1px solid #dce1ef;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px #182d4920;
+}
+
+.activity-date-overlay .p-overlaypanel-content {
+    padding: 8px;
+}
+
+.activity-date-overlay .p-datepicker {
+    padding: 0;
+    border: 0;
+}
+
+.activity-date-overlay .p-datepicker .p-datepicker-header {
+    padding: 0 0 6px;
+}
+
+.activity-date-overlay .p-datepicker-calendar-container {
+    padding: 0;
+}
+
+.activity-date-overlay .p-datepicker table td > span {
+    width: 2rem;
+    height: 2rem;
+}
+
+.activity-date-overlay .p-datepicker .p-highlight,
+.activity-date-overlay .p-datepicker .p-datepicker-today > span.p-highlight {
+    border-color: var(--activity-primary);
+    background: var(--activity-primary);
+    color: #fff;
+}
+
+.activity-date-overlay .p-datepicker .p-datepicker-today > span {
+    border-color: var(--activity-primary);
+    color: var(--activity-primary);
+}
+
+.activity-date-overlay .p-datepicker table td > span:focus {
+    box-shadow: 0 0 0 0.2rem #00685f33;
+}
+
+.activity-scope {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    color: #5d687e;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.activity-panel ol {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    list-style: none;
+    padding: 0 6px 0 2px;
+    margin: 14px 0 0;
+}
+
+.activity-panel li {
+    position: relative;
+    padding: 0 0 24px 26px;
+    font-size: 14px;
+}
+
+.activity-panel li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--activity-primary);
+}
+
+.activity-panel li strong {
+    display: block;
+    color: #12283f;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.activity-panel li p {
+    margin: 5px 0;
+    color: #5d687e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.activity-panel li small {
+    color: #6b7487;
+    font-size: 12px;
+}
+
+.activity-panel .activity-sentinel {
+    padding-bottom: 4px;
+    padding-left: 26px;
+    color: #6b7487;
+    font-size: 10px;
+}
+
+.activity-panel .activity-sentinel::before {
+    display: none;
+}
+
+.activity-help {
+    color: #69748a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .activity-panel {
+        position: static;
+        max-height: none;
+    }
+
+    .activity-panel ol {
+        overflow-y: visible;
+    }
+}

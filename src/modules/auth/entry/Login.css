@@ -1,0 +1,303 @@
+/* === KEYFRAME ANIMATIONS === */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* === LAYOUT & RESPONSIVE CONTAINERS === */
+.login-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.login-form-panel {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #f8faf9;
+}
+
+.hero-heading {
+  font-size: clamp(2.25rem, 3.2vw, 3rem);
+}
+
+/* === MOBILE / TABLET TOP BRAND BAR === */
+.mobile-brand-bar {
+  background: linear-gradient(90deg, #00685f 0%, #004e47 55%, #003833 100%);
+  box-shadow: 0 2px 10px rgba(0, 56, 51, 0.18);
+}
+
+.mobile-logo-box {
+  width: 34px;
+  height: 34px;
+}
+
+.mobile-subtitle {
+  color: #a7f3d0;
+  font-size: 0.65rem;
+}
+
+.mobile-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ecfdf5;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* === TYPEWRITER CURSOR === */
+.typewriter-active::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  background-color: #d4af37;
+  animation: blinkCursor 0.85s infinite;
+}
+
+/* === ANIMATION UTILITY CLASSES === */
+.animate-fade-down {
+  animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.login-card-entrance {
+  animation: cardFloatIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: box-shadow 0.3s ease;
+  border: 1px solid #e6ecea;
+}
+
+.login-card-entrance:hover {
+  box-shadow: 0 12px 32px rgba(0, 56, 51, 0.08) !important;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+.delay-2 {
+  animation-delay: 0.24s;
+}
+.delay-3 {
+  animation-delay: 0.36s;
+}
+.delay-4 {
+  animation-delay: 0.48s;
+}
+
+/* === LEFT HERO BACKGROUND & OVERLAY === */
+.login-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  animation: kenBurnsZoom 28s ease-in-out infinite;
+  z-index: 0;
+}
+
+.login-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 56, 51, 0.76) 0%,
+    rgba(14, 28, 25, 0.6) 50%,
+    rgba(0, 38, 34, 0.88) 100%
+  );
+  z-index: 0;
+}
+
+/* Top-left Gold-bordered Logo Box */
+.brand-logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid #d4af37;
+  background-color: rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.brand-logo-box:hover {
+  transform: scale(1.06);
+  background-color: rgba(212, 175, 55, 0.16);
+}
+
+/* === INPUTS & MICRO-INTERACTIONS === */
+.login-icon-field {
+  position: relative;
+  display: block;
+}
+
+.login-icon-field .p-inputicon {
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.login-icon-field .custom-auth-input {
+  padding-left: 2.5rem; /* clears the left envelope/lock icon */
+  padding-right: 1rem;
+}
+
+.login-icon-field .password-input {
+  padding-right: 2.75rem; /* clears the eye button */
+}
+
+.eye-toggle-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* === SIGN-IN BUTTON (#00685F -> #004E47 -> #003833) === */
+.custom-signin-btn.p-button {
+  background: linear-gradient(
+    90deg,
+    #00685f 0%,
+    #004e47 55%,
+    #003833 100%
+  ) !important;
+  border: 1px solid #004e47 !important;
+  color: #ffffff !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.custom-signin-btn .p-button-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-signin-btn.p-button:hover:not(:disabled) {
+  background: linear-gradient(
+    90deg,
+    #007a70 0%,
+    #005c54 55%,
+    #004640 100%
+  ) !important;
+  border-color: #00685f !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 78, 71, 0.28) !important;
+}
+
+.custom-signin-btn.p-button:focus {
+  box-shadow: 0 0 0 3px rgba(0, 104, 95, 0.25) !important;
+}
+
+.custom-signin-btn:hover:not(:disabled) .p-button-icon {
+  transform: translateX(4px);
+}
+
+.custom-signin-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.security-shield-icon {
+  color: #00685f;
+}
+
+.forgot-password-link {
+  color: #00685f;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #003833;
+  text-decoration: underline !important;
+}
+
+/* === RESPONSIVE TWEAKS === */
+@media (max-width: 575px) {
+  .custom-auth-input {
+    font-size: 16px !important; /* Prevents iOS Safari zoom on input tap */
+    padding-top: 0.78rem !important;
+    padding-bottom: 0.78rem !important;
+  }
+
+  .login-card-entrance {
+    box-shadow: 0 4px 16px rgba(0, 56, 51, 0.06) !important;
+  }
+}
+
+/* Accessibility: Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .login-hero-bg,
+  .animate-fade-down,
+  .animate-fade-up,
+  .login-card-entrance {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .typewriter-active::after {
+    animation: none !important;
+  }
+}

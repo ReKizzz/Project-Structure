@@ -1,0 +1,27 @@
+.detail-title {
+  color: #12283f;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  overflow-wrap: anywhere;
+}
+
+.detail-section-title {
+  color: #12283f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detail-label {
+  color: #17293f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.detail-value {
+  margin: 0;
+  color: #55617a;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

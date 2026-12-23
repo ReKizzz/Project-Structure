@@ -1,0 +1,834 @@
+/* ==========================================================================
+   Directory table
+   Shared layout and styling for every module list screen.
+   ========================================================================== */
+
+.directory-page {
+  --directory-brand: #00685f;
+  --directory-brand-dark: #004e47;
+  --directory-brand-soft: #e6f4f1;
+  --directory-control-bg: #eff3ff;
+  --directory-surface: #ffffff;
+  --directory-border: #dce4f4;
+  --directory-border-soft: #edf0f5;
+  --directory-text: #172940;
+  --directory-text-muted: #5f6b82;
+  --directory-heading-bg: #eef3ff;
+  --directory-row-border: #f0f2f6;
+  --directory-radius: 8px;
+  --directory-radius-lg: 12px;
+
+  min-height: 100%;
+  padding: 18px 24px 32px;
+  color: var(--directory-text);
+  background: var(--directory-surface);
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumb
+   -------------------------------------------------------------------------- */
+
+.directory-page > .breadcrumbs-card {
+  margin: 0 0 12px;
+}
+
+.directory-page .breadcrumbs {
+  gap: 4px;
+}
+
+.directory-page .breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: var(--directory-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.directory-page .breadcrumb-item:last-child {
+  color: var(--directory-text);
+}
+
+.directory-page .breadcrumb-item i {
+  color: #9aa6bb;
+  font-size: 8px;
+}
+
+.directory-page .breadcrumb-item > a,
+.directory-page .breadcrumb-item > span {
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Page heading
+   -------------------------------------------------------------------------- */
+
+.directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.directory-heading__leading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.directory-heading__title {
+  min-width: 0;
+}
+
+.directory-heading__title h1 {
+  margin: 0;
+  color: #10233c;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+
+.directory-heading__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Heading controls
+   -------------------------------------------------------------------------- */
+
+.directory-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--directory-border);
+  border-radius: var(--directory-radius);
+  background: var(--directory-control-bg);
+  color: var(--directory-text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.directory-control .pi-chevron-down {
+  font-size: 9px;
+}
+
+.directory-control:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.directory-control--primary {
+  height: 40px;
+  padding: 0 14px;
+  border-color: var(--directory-brand);
+  border-radius: 12px;
+  background: var(--directory-brand);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.directory-control--primary .pi-plus-circle {
+  font-size: 16px;
+}
+
+.directory-control--primary:hover {
+  border-color: var(--directory-brand-dark);
+  background: var(--directory-brand-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Column selector
+   -------------------------------------------------------------------------- */
+
+.directory-columns {
+  position: relative;
+}
+
+.directory-columns > i {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 12px;
+  color: #4c5a73;
+  font-size: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.directory-columns > div {
+  width: 180px;
+  min-width: 0 !important;
+}
+
+.directory-columns label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.directory-columns .form-group {
+  margin: 0 !important;
+}
+
+.directory-columns .p-multiselect {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--directory-border);
+  border-radius: var(--directory-radius);
+  background: var(--directory-control-bg);
+}
+
+.directory-columns .p-multiselect-label-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.directory-columns .p-multiselect-label {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-height: 0;
+  padding: 0 0 0 33px;
+  color: var(--directory-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.directory-columns .p-multiselect-trigger {
+  width: 32px;
+}
+
+.directory-columns .p-multiselect-trigger svg {
+  width: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar (search + filters)
+   -------------------------------------------------------------------------- */
+
+.directory-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.directory-toolbar__filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.smart-city-date-filter .form-group {
+  gap: 8px;
+}
+
+.smart-city-date-filter .p-calendar {
+  width: 217px;
+  height: 38px;
+}
+
+.smart-city-date-filter .p-calendar .p-inputtext {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--directory-border);
+  border-radius: var(--directory-radius);
+  background: #ffffff;
+  color: var(--directory-text);
+  font-size: 11px;
+}
+
+.smart-city-date-filter .p-calendar .p-inputtext::placeholder {
+  color: #7b879b;
+}
+
+.smart-city-date-filter .p-calendar .p-datepicker-trigger {
+  width: 34px;
+  border: 0;
+  border-left: 1px solid var(--directory-border);
+  border-radius: 0 var(--directory-radius) var(--directory-radius) 0;
+  background: #ffffff;
+  color: #61708b;
+}
+
+.smart-city-date-filter .filter-by-date__apply,
+.smart-city-date-filter .filter-by-date__reset {
+  width: 48px;
+  height: 36px;
+  border-radius: var(--directory-radius);
+  background: #ffffff;
+}
+
+.smart-city-date-filter .filter-by-date__apply {
+  border-color: var(--directory-brand) !important;
+  color: var(--directory-brand) !important;
+}
+
+.smart-city-date-filter .filter-by-date__apply:hover:not(:disabled) {
+  background: var(--directory-brand-soft) !important;
+}
+
+.smart-city-date-filter .filter-by-date__reset {
+  border-color: #c6cedb !important;
+  color: #667085 !important;
+}
+
+.smart-city-date-filter .filter-by-date__reset:hover:not(:disabled) {
+  border-color: #98a2b3 !important;
+  background: #f2f4f7 !important;
+  color: #344054 !important;
+}
+
+.directory-search {
+  display: flex;
+  align-items: center;
+  width: 355px;
+  max-width: 100%;
+  height: 38px;
+  border: 1px solid var(--directory-border);
+  border-radius: var(--directory-radius);
+  background: var(--directory-control-bg);
+}
+
+.directory-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: #54617b;
+  cursor: pointer;
+}
+
+.directory-search .p-inputtext {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px 0 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.directory-search .p-inputtext::placeholder {
+  color: #7b879b;
+}
+
+.directory-search:focus-within {
+  border-color: var(--directory-brand);
+  box-shadow: 0 0 0 0.2rem rgba(0, 104, 95, 0.35);
+}
+
+.directory-search .p-inputtext:enabled:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Status tabs
+   -------------------------------------------------------------------------- */
+
+.directory-status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 9px;
+  margin-bottom: 18px;
+}
+
+.directory-status-tabs button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--directory-control-bg);
+  color: #23344e;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.directory-status-tabs button[aria-pressed="true"] {
+  background: var(--directory-brand);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Section tabs (catalog)
+   -------------------------------------------------------------------------- */
+
+.directory-section-tabs {
+  margin: 0 0 16px;
+}
+
+.directory-section-tabs .p-tabmenu .p-tabmenu-nav {
+  border: 0;
+  background: transparent;
+  gap: 6px;
+}
+
+.directory-section-tabs .p-tabmenu .p-tabmenuitem .p-menuitem-link {
+  border-radius: var(--directory-radius);
+  color: var(--directory-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.directory-section-tabs .p-tabmenu .p-tabmenuitem.p-highlight .p-menuitem-link {
+  border-color: var(--directory-brand);
+  background: var(--directory-brand-soft);
+  color: var(--directory-brand-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Table
+   -------------------------------------------------------------------------- */
+
+.directory-table-card {
+  overflow: hidden;
+  background: transparent;
+}
+
+.directory-table .p-datatable-wrapper {
+  overflow-x: auto;
+}
+
+.directory-table .p-datatable-table {
+  width: 100%;
+  min-width: 720px;
+}
+
+.directory-table .p-datatable-thead > tr > th {
+  padding: 12px 13px;
+  border: 0;
+  background: var(--directory-heading-bg);
+  color: #5a6680;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.directory-table .p-sortable-column-icon {
+  width: 9px;
+  margin-left: 4px;
+}
+
+.directory-table .p-datatable-tbody > tr > td {
+  height: 62px;
+  padding: 9px 13px;
+  border: 0;
+  border-bottom: 1px solid var(--directory-row-border);
+  color: var(--directory-text);
+  font-size: 11px;
+}
+
+.directory-table .p-datatable-tbody > tr:hover {
+  background: #fbfcff;
+}
+
+.directory-table .p-checkbox {
+  width: 18px;
+  height: 18px;
+}
+
+.directory-table .p-checkbox .p-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-width: 1px;
+  border-radius: 3px;
+}
+
+/* Use the primary green for row selection checkboxes. */
+.directory-table .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover {
+  border-color: var(--directory-brand);
+}
+
+.directory-table .p-checkbox .p-checkbox-box.p-highlight {
+  border-color: var(--directory-brand);
+  background: var(--directory-brand);
+}
+
+.directory-table .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-highlight:hover {
+  border-color: var(--directory-brand-dark);
+  background: var(--directory-brand-dark);
+}
+
+.directory-table .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus {
+  border-color: var(--directory-brand);
+  box-shadow: 0 0 0 0.2rem rgba(0, 104, 95, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Empty state
+   -------------------------------------------------------------------------- */
+
+.directory-empty-state {
+  display: flex;
+  min-height: 290px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 20px;
+  text-align: center;
+}
+
+.directory-empty-state__icon {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: var(--directory-brand);
+  color: #ffffff;
+  font-size: 25px;
+}
+
+.directory-empty-state h2 {
+  color: #10233c;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.directory-empty-state p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--directory-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.directory-empty-state__reset {
+  height: 30px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--directory-border);
+  border-radius: 7px;
+  background: var(--directory-control-bg);
+  color: var(--directory-text);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Cells and badges
+   -------------------------------------------------------------------------- */
+
+.directory-cell-link {
+  color: var(--directory-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.directory-cell-link:hover {
+  color: var(--directory-brand);
+  text-decoration: underline;
+}
+
+.directory-value-badge {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--directory-brand-soft);
+  color: var(--directory-brand-dark);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.directory-value-badge:hover {
+  background: #d8eee8;
+}
+
+.directory-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--directory-control-bg);
+  color: #53617c;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.directory-status-badge > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b9bb6;
+}
+
+.directory-status-badge.is-positive {
+  background: var(--directory-brand);
+  color: #ffffff;
+}
+
+.directory-status-badge.is-positive > span {
+  background: #7de2c3;
+}
+
+.directory-status-badge.is-empty {
+  color: #8b9bb6;
+}
+
+.directory-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.directory-row-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  color: #5b6680;
+  text-decoration: none;
+}
+
+.directory-row-actions a:hover {
+  background: var(--directory-brand-soft);
+  color: var(--directory-brand);
+}
+
+/* --------------------------------------------------------------------------
+   Pagination footer
+   -------------------------------------------------------------------------- */
+
+.directory-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 53px;
+  padding: 13px 16px 15px;
+  border-top: 1px solid var(--directory-border-soft);
+}
+
+.directory-pagination__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #596780;
+  font-size: 10px;
+}
+
+.directory-pagination__summary strong {
+  color: var(--directory-text);
+  font-weight: 700;
+}
+
+.directory-page-size {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 12px;
+  border-left: 1px solid #e2e8f4;
+}
+
+.directory-page-size select {
+  height: 30px;
+  min-width: 48px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--directory-control-bg);
+  color: var(--directory-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.directory-pagination .p-paginator {
+  padding: 0;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+}
+
+.directory-pagination .p-paginator-pages {
+  display: flex;
+  gap: 3px;
+}
+
+.directory-pagination .p-paginator .p-paginator-page {
+  min-width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 7px;
+  color: var(--directory-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.directory-pagination .p-paginator .p-paginator-page.p-highlight {
+  background: var(--directory-brand);
+  color: #ffffff;
+}
+
+.directory-page-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--directory-control-bg);
+  color: var(--directory-text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.directory-page-step i {
+  font-size: 10px;
+}
+
+.directory-page-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   Focus states
+   -------------------------------------------------------------------------- */
+
+.directory-page :is(button, a):focus-visible {
+  outline: 2px solid var(--directory-brand);
+  outline-offset: 2px;
+}
+
+/* Inputs already show a green ring, so an outline would make a second ring. */
+.directory-page :is(input, .p-multiselect):focus-visible {
+  outline: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .directory-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .directory-heading__actions {
+    justify-content: flex-start;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .directory-heading__leading {
+    width: 100%;
+  }
+
+  .directory-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .directory-search {
+    flex: 1 1 240px;
+  }
+}
+
+@media (max-width: 650px) {
+  .directory-page {
+    padding: 18px 14px;
+  }
+
+  .directory-heading {
+    flex-direction: column;
+  }
+
+  .directory-heading__leading {
+    align-items: center;
+  }
+
+  .directory-heading__title h1 {
+    font-size: 22px;
+  }
+
+  .directory-heading__actions {
+    width: 100%;
+  }
+
+  .directory-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .directory-search,
+  .directory-columns,
+  .directory-columns > div {
+    width: 100%;
+  }
+
+  .directory-status-tabs {
+    gap: 7px;
+  }
+
+  .directory-status-tabs button {
+    padding-inline: 10px;
+  }
+
+  .directory-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .directory-page-size {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
